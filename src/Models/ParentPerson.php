@@ -10,8 +10,11 @@ final class ParentPerson
         $sql = 'SELECT * FROM parents';
         $params = [];
         if ($search !== '') {
-            $sql .= ' WHERE full_name LIKE :search OR phone LIKE :search OR email LIKE :search';
-            $params['search'] = '%' . $search . '%';
+            $sql .= ' WHERE full_name LIKE :search_name OR phone LIKE :search_phone OR email LIKE :search_email';
+            $term = '%' . $search . '%';
+            $params['search_name'] = $term;
+            $params['search_phone'] = $term;
+            $params['search_email'] = $term;
         }
         $sql .= ' ORDER BY full_name';
         $stmt = Database::connection()->prepare($sql);

@@ -11,8 +11,11 @@ final class Pupil
                 FROM pupils p JOIN parents pa ON pa.parent_id = p.parent_id';
         $params = [];
         if ($search !== '') {
-            $sql .= ' WHERE p.full_name LIKE :search OR p.class_name LIKE :search OR pa.full_name LIKE :search';
-            $params['search'] = '%' . $search . '%';
+            $sql .= ' WHERE p.full_name LIKE :search_name OR p.class_name LIKE :search_class OR pa.full_name LIKE :search_parent';
+            $term = '%' . $search . '%';
+            $params['search_name'] = $term;
+            $params['search_class'] = $term;
+            $params['search_parent'] = $term;
         }
         $sql .= ' ORDER BY p.full_name';
         $stmt = Database::connection()->prepare($sql);

@@ -3,7 +3,8 @@
 <h1>Pupils</h1>
 <?php if (!empty($success)): ?><p class="message success"><?= View::escape($success) ?></p><?php endif; ?>
 <div class="toolbar">
-  <form method="get" action="<?= View::escape(View::url('/pupils')) ?>" class="toolbar-form">
+  <form method="get" action="<?= View::escape(View::basePath() . '/index.php') ?>" class="toolbar-form">
+    <input type="hidden" name="route" value="/pupils">
     <input type="search" name="q" placeholder="Search pupils..." value="<?= View::escape($_GET['q'] ?? '') ?>">
     <button class="button">Search</button>
   </form>

@@ -3,7 +3,8 @@
 <h1>Fees</h1>
 <?php if (!empty($success)): ?><p class="message success"><?= View::escape($success) ?></p><?php endif; ?>
 <div class="toolbar">
-  <form method="get" action="<?= View::escape(View::url('/fees')) ?>" class="toolbar-form">
+  <form method="get" action="<?= View::escape(View::basePath() . '/index.php') ?>" class="toolbar-form">
+    <input type="hidden" name="route" value="/fees">
     <input type="search" name="q" placeholder="Search fees..." value="<?= View::escape($_GET['q'] ?? '') ?>">
     <select name="status" aria-label="Filter by status">
       <option value="">All statuses</option>
