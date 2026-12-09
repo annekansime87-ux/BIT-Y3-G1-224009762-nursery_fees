@@ -1,5 +1,6 @@
 # Online Nursery School Fees System
-
+#video demo link to google drive
+https://drive.google.com/file/d/1yXgZ4vThl-P2L3McNiYCKdfWJfN_yudM/view?usp=drive_link
 Student: KANSIME ANNAH
 Registration number: 224009762
 
@@ -79,6 +80,6 @@ The defaults are `127.0.0.1`, port `3306`, database `nursery_fees`, user `root`,
 - `DB_USER`
 - `DB_PASS`
 
-## Implementation
 
+## Implementation
 The application uses vanilla PHP, HTML5, CSS3, JavaScript, MySQL, PDO prepared statements, MVC-style controllers/models/views, CSRF tokens, password hashing, output escaping, server-side validation, sessions, a Fetch-based fee search API, on-screen fee receipts, and downloadable receipt and payment-report PDFs.
